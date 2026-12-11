@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+/*
+  EstateSphere Manage design tokens (shared platform design system, Manage accent)
+  ink      #12313A  primary text, navigation, primary buttons
+  stone    #F2F3EF  page background (cool limestone, not cream)
+  mist     #E4EBE7  quiet surfaces, chips
+  line     #DCE0DA  borders and dividers
+  slate    #5A6B70  secondary text
+  brass    #B8873B  AI labels and highlights
+  mng      #2E6F8E  Manage accent: primary actions and navigation
+*/
+@theme {
+  --color-ink: #12313a;
+  --color-ink-soft: #2b4a53;
+  --color-stone: #f2f3ef;
+  --color-mist: #e4ebe7;
+  --color-line: #dce0da;
+  --color-slate: #5a6b70;
+  --color-brass: #b8873b;
+  --color-brass-light: #e2b76a;
+  --color-brass-dark: #85601f;
+  --color-ok: #2f7d5b;
+  /* EstateSphere Manage edition accent */
+  --color-mng: #2e6f8e;
+  --color-mng-dark: #1f5470;
+  --color-mng-light: #dbe9f0;
+  --color-bad: #9a3b3b;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-lift: 0 1px 2px rgb(18 49 58 / 0.06), 0 8px 24px -12px rgb(18 49 58 / 0.18);
+  --shadow-float: 0 2px 6px rgb(18 49 58 / 0.08), 0 24px 48px -16px rgb(18 49 58 / 0.32);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.25s ease both;
+  --animate-sheet: sheet 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-stone text-ink font-sans antialiased;
+    font-feature-settings: "ss01";
+  }
+  h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  fieldset { min-width: 0; }
+  :focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-brass-light); color: var(--color-ink); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 h-11 text-[15px] font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap; }
+  .btn-sm { @apply h-9 px-3 text-sm rounded-lg; }
+  .btn-primary { @apply bg-ink text-white hover:bg-ink-soft; }
+  .btn-tour { @apply bg-brass text-ink hover:bg-brass-light; }
+  .btn-ghost { @apply text-ink hover:bg-mist; }
+  .btn-outline { @apply border border-line bg-white text-ink hover:border-ink/40; }
+
+  .field { @apply block w-full rounded-[10px] border border-line bg-white px-3.5 h-11 text-[15px] text-ink placeholder:text-slate/70 transition-colors hover:border-ink/30 focus:border-ink focus:outline-none; }
+  textarea.field { @apply h-auto py-2.5 leading-relaxed; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-mist px-3 h-8 text-sm text-ink; }
+  .card { @apply rounded-2xl bg-white border border-line/80; }
+}
+
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
