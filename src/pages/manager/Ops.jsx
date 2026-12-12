@@ -77,7 +77,7 @@ function AddVendor({ open, onClose }) {
         </div>
         <fieldset><legend className="label">Trades</legend><div className="flex flex-wrap gap-1.5">{CATEGORIES.map((c) => <button type="button" key={c} aria-pressed={v.trades.includes(c)} onClick={() => toggle('trades', c)} className={clsx('chip h-8', v.trades.includes(c) && 'bg-mng text-white')}>{c}</button>)}</div></fieldset>
         <fieldset><legend className="label">Cities</legend><div className="flex flex-wrap gap-1.5">{['Lahore', 'Karachi', 'Islamabad'].map((c) => <button type="button" key={c} aria-pressed={v.cities.includes(c)} onClick={() => toggle('cities', c)} className={clsx('chip h-8', v.cities.includes(c) && 'bg-mng text-white')}>{c}</button>)}</div></fieldset>
-        <label className="flex items-center gap-2 text-[15px]"><input type="checkbox" className="h-4 w-4 accent-[#2E6F8E]" checked={v.emergency} onChange={(e) => setV({ ...v, emergency: e.target.checked })} />Takes emergency calls</label>
+        <label className="flex items-center gap-2 text-[15px]"><input type="checkbox" className="h-4 w-4 accent-[#8B5A2B]" checked={v.emergency} onChange={(e) => setV({ ...v, emergency: e.target.checked })} />Takes emergency calls</label>
         {err && <p className="text-sm text-bad" role="alert">{err}</p>}
         <button className="btn w-full bg-mng text-white hover:bg-mng-dark">Add vendor</button>
       </form>
@@ -119,7 +119,7 @@ export function Inspections() {
       <Modal open={!!ins} onClose={() => setView(null)} title={ins ? `${ins.type} inspection, ${unitById(s, ins.unitId).label}` : ''} wide>
         {ins && <>
           <p className="text-sm text-slate mb-3">{fmtDate(ins.date)}, by {ins.by}</p>
-          {pair && <label className="mb-4 flex items-center gap-2 text-[15px]"><input type="checkbox" className="h-4 w-4 accent-[#2E6F8E]" checked={compare} onChange={(e) => setCompare(e.target.checked)} />Compare with the {pair.type.toLowerCase()} inspection on {fmtDate(pair.date)}</label>}
+          {pair && <label className="mb-4 flex items-center gap-2 text-[15px]"><input type="checkbox" className="h-4 w-4 accent-[#8B5A2B]" checked={compare} onChange={(e) => setCompare(e.target.checked)} />Compare with the {pair.type.toLowerCase()} inspection on {fmtDate(pair.date)}</label>}
           <div className="space-y-4">
             {ins.rooms.map((r) => (
               <div key={r.name}>

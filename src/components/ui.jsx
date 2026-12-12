@@ -9,9 +9,9 @@ export function Logo({ light = false, small = false }) {
   return (
     <span className={clsx('inline-flex items-center gap-2 font-display font-semibold tracking-tight', small ? 'text-lg' : 'text-xl', light ? 'text-white' : 'text-ink')}>
       <svg viewBox="0 0 32 32" className={small ? 'h-6 w-6' : 'h-7 w-7'} aria-hidden>
-        <rect width="32" height="32" rx="8" fill={light ? '#fff' : '#1F5470'} />
-        <rect x="8.5" y="8.5" width="15" height="15" rx="3" fill="none" stroke={light ? '#2E6F8E' : '#DBE9F0'} strokeWidth="2.2" />
-        <path d="M12.5 16.2l2.4 2.4 4.6-5" fill="none" stroke={light ? '#2E6F8E' : '#DBE9F0'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect width="32" height="32" rx="8" fill={light ? '#fff' : '#3B2618'} />
+        <rect x="8.5" y="8.5" width="15" height="15" rx="3" fill="none" stroke={light ? '#8B5A2B' : '#F3E6D3'} strokeWidth="2.2" />
+        <path d="M12.5 16.2l2.4 2.4 4.6-5" fill="none" stroke={light ? '#8B5A2B' : '#F3E6D3'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className="whitespace-nowrap">EstateSphere <span className={clsx('font-medium', light ? 'text-white/75' : 'text-mng')}>Manage</span></span>
     </span>
@@ -30,7 +30,7 @@ export function Icon360({ className = 'h-5 w-5' }) {
 
 export const Avatar = ({ agent, size = 40, className }) => (
   <span className={clsx('inline-grid place-items-center rounded-full font-display font-semibold text-white shrink-0', className)}
-    style={{ width: size, height: size, background: agent?.tone || '#2B4A53', fontSize: size * 0.38 }} aria-hidden>
+    style={{ width: size, height: size, background: agent?.tone || '#4A3426', fontSize: size * 0.38 }} aria-hidden>
     {initials(agent?.name || '?')}
   </span>
 )

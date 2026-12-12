@@ -3,37 +3,36 @@
 @import "@fontsource-variable/figtree";
 
 /*
-  EstateSphere Manage design tokens (shared platform design system, Manage accent)
-  ink      #12313A  primary text, navigation, primary buttons
-  stone    #F2F3EF  page background (cool limestone, not cream)
-  mist     #E4EBE7  quiet surfaces, chips
-  line     #DCE0DA  borders and dividers
-  slate    #5A6B70  secondary text
-  brass    #B8873B  AI labels and highlights
-  mng      #2E6F8E  Manage accent: primary actions and navigation
+  EstateSphere Manage design tokens: warm white and brown theme
+  ink      #2B1D14  primary text, primary buttons (espresso)
+  stone    #FAF7F2  page background (warm white)
+  mist     #F3ECE2  quiet surfaces, chips
+  line     #E8DED1  borders and dividers
+  slate    #7A6758  secondary text
+  brass    #C9974F  highlights and AI labels (caramel gold)
+  mng      #8B5A2B  Manage accent: primary actions and navigation (brown)
 */
 @theme {
-  --color-ink: #12313a;
-  --color-ink-soft: #2b4a53;
-  --color-stone: #f2f3ef;
-  --color-mist: #e4ebe7;
-  --color-line: #dce0da;
-  --color-slate: #5a6b70;
-  --color-brass: #b8873b;
-  --color-brass-light: #e2b76a;
-  --color-brass-dark: #85601f;
-  --color-ok: #2f7d5b;
+  --color-ink: #2b1d14;
+  --color-ink-soft: #4a3426;
+  --color-stone: #faf7f2;
+  --color-mist: #f3ece2;
+  --color-line: #e8ded1;
+  --color-slate: #7a6758;
+  --color-brass: #c9974f;
+  --color-brass-light: #e3c08a;
+  --color-brass-dark: #8a5f28;
+  --color-ok: #3f7a4f;
   /* EstateSphere Manage edition accent */
-  --color-mng: #2e6f8e;
-  --color-mng-dark: #1f5470;
-  --color-mng-light: #dbe9f0;
-  --color-bad: #9a3b3b;
-
+  --color-mng: #8b5a2b;
+  --color-mng-dark: #3b2618;
+  --color-mng-light: #f3e6d3;
+  --color-bad: #a3392f;
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-lift: 0 1px 2px rgb(18 49 58 / 0.06), 0 8px 24px -12px rgb(18 49 58 / 0.18);
-  --shadow-float: 0 2px 6px rgb(18 49 58 / 0.08), 0 24px 48px -16px rgb(18 49 58 / 0.32);
+  --shadow-lift: 0 1px 2px rgb(59 38 24 / 0.06), 0 8px 24px -12px rgb(59 38 24 / 0.18);
+  --shadow-float: 0 2px 6px rgb(59 38 24 / 0.08), 0 24px 48px -16px rgb(59 38 24 / 0.32);
 
   --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-fade: fade 0.25s ease both;

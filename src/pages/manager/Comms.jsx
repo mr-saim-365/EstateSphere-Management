@@ -46,7 +46,7 @@ export function Messages() {
             <ul className="divide-y divide-line max-h-[620px] overflow-y-auto">
               {threads.map((th) => { const p = personOf(s, th); const last = th.messages.at(-1); return (
                 <li key={th.id}><button onClick={() => { setSel(th.id); s.readThread(th.id) }} className={clsx('w-full text-left flex gap-3 px-4 py-3 hover:bg-mist/60', sel === th.id && 'bg-mng-light/60')}>
-                  <Avatar agent={{ name: p.name, tone: p.tone || '#4F6D74' }} size={36} />
+                  <Avatar agent={{ name: p.name, tone: p.tone || '#6B5444' }} size={36} />
                   <span className="min-w-0 flex-1">
                     <span className="flex justify-between gap-2"><span className="font-semibold truncate">{p.name}</span><span className="text-xs text-slate shrink-0">{ago(last.at)}</span></span>
                     <span className="block text-sm text-slate truncate">{last.from === 'manager' ? 'You: ' : last.from === 'ai' ? 'AI reminder: ' : ''}{last.text}</span>
@@ -237,7 +237,7 @@ export function UploadDoc({ open, onClose, preset = {} }) {
         </div>
         <Field label="Belongs to" id="ud-s"><StatusMenu id="ud-s" variant="field" size="md" block label="Belongs to" value={v.scope} onChange={(x) => setV({ ...v, scope: x })} options={[...s.properties.map((p) => ({ value: p.id, label: p.name, hint: 'Property' })), ...s.units.map((u) => ({ value: u.id, label: `${u.label}, ${propertyById(s, u.propertyId).name}`, hint: 'Unit' })), ...s.owners.map((o) => ({ value: o.id, label: o.name, hint: 'Owner' })), ...s.tenants.map((t) => ({ value: t.id, label: t.name, hint: 'Tenant' }))]} /></Field>
         <fieldset><legend className="label">Who can see it</legend>
-          <div className="flex gap-4">{['tenant', 'owner'].map((x) => <label key={x} className="flex items-center gap-2 text-[15px]"><input type="checkbox" className="h-4 w-4 accent-[#2E6F8E]" checked={v.visibleTo.includes(x)} onChange={() => setV({ ...v, visibleTo: v.visibleTo.includes(x) ? v.visibleTo.filter((y) => y !== x) : [...v.visibleTo, x] })} />{x === 'tenant' ? 'Tenant' : 'Owner'}</label>)}</div>
+          <div className="flex gap-4">{['tenant', 'owner'].map((x) => <label key={x} className="flex items-center gap-2 text-[15px]"><input type="checkbox" className="h-4 w-4 accent-[#8B5A2B]" checked={v.visibleTo.includes(x)} onChange={() => setV({ ...v, visibleTo: v.visibleTo.includes(x) ? v.visibleTo.filter((y) => y !== x) : [...v.visibleTo, x] })} />{x === 'tenant' ? 'Tenant' : 'Owner'}</label>)}</div>
           <p className="text-xs text-slate mt-1">Leave both unticked for staff only.</p>
         </fieldset>
         {err && <p className="text-sm text-bad" role="alert">{err}</p>}

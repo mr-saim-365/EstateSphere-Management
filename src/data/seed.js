@@ -11,9 +11,9 @@ const dueDate = (month, day) => { const [y, m] = month.split('-').map(Number); r
 const firstOfMonth = (offset) => { const d = addMonths(new Date(), offset); d.setHours(0, 0, 0, 0); return d }
 
 export const owners = [
-  { id: 'o-nadeem', name: 'Nadeem Akhtar', phone: '+92 300 845 2210', email: 'nadeem.akhtar@example.com', city: 'Lahore', feePct: 8, approvalLimit: 50000, bank: 'Meezan Bank, account ending 4417', agreementStart: '2023-03-01', channel: 'WhatsApp', tone: '#4F6D74' },
+  { id: 'o-nadeem', name: 'Nadeem Akhtar', phone: '+92 300 845 2210', email: 'nadeem.akhtar@example.com', city: 'Lahore', feePct: 8, approvalLimit: 50000, bank: 'Meezan Bank, account ending 4417', agreementStart: '2023-03-01', channel: 'WhatsApp', tone: '#6B5444' },
   { id: 'o-farah', name: 'Farah Siddiqui', phone: '+92 321 440 9182', email: 'farah.s@example.com', city: 'Islamabad', feePct: 7, approvalLimit: 40000, bank: 'HBL, account ending 0921', agreementStart: '2024-01-01', channel: 'Email', tone: '#85601F' },
-  { id: 'o-crescent', name: 'Crescent Holdings (Pvt) Ltd', phone: '+92 21 3587 1100', email: 'accounts@crescent.example.com', city: 'Karachi', feePct: 6, approvalLimit: 100000, bank: 'UBL, account ending 7740', agreementStart: '2022-07-01', channel: 'Email', tone: '#2B4A53' },
+  { id: 'o-crescent', name: 'Crescent Holdings (Pvt) Ltd', phone: '+92 21 3587 1100', email: 'accounts@crescent.example.com', city: 'Karachi', feePct: 6, approvalLimit: 100000, bank: 'UBL, account ending 7740', agreementStart: '2022-07-01', channel: 'Email', tone: '#4A3426' },
 ]
 
 export const properties = [

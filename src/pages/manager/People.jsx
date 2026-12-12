@@ -28,7 +28,7 @@ export function Tenants() {
       </Title>
       <input className="field max-w-sm mb-4" placeholder="Search by name, phone or email" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search tenants" />
       <RTable rows={list} onRow={(t) => nav(`/tenants/${t.id}`)} empty="No tenants match." columns={[
-        { h: 'Tenant', cell: (t) => <span className="flex items-center gap-2.5"><Avatar agent={{ name: t.name, tone: '#4F6D74' }} size={30} className="hidden md:inline-grid" />{t.name}</span> },
+        { h: 'Tenant', cell: (t) => <span className="flex items-center gap-2.5"><Avatar agent={{ name: t.name, tone: '#6B5444' }} size={30} className="hidden md:inline-grid" />{t.name}</span> },
         { h: 'Unit', cell: (t) => { const u = unitById(s, t.unitId); return u ? `${u.label}, ${propertyById(s, u.propertyId).name}` : 'No unit yet' } },
         { h: 'Lease', cell: (t) => { const l = leaseForTenant(s, t.id); return l ? <LeaseStatus status={leaseStatus(l, s.settings)} /> : <Badge>None</Badge> } },
         { h: 'Balance', num: true, cell: (t) => { const b = tenantBalance(s, t.id); return b.overdue ? <span className="text-bad font-semibold">{pkr(b.overdue, { compact: false })} overdue</span> : 'Paid up' } },
@@ -160,7 +160,7 @@ const Checklist = ({ items, state, onToggle }) => (
   <ul className="space-y-1">
     {items.map((i) => (
       <li key={i}><label className="flex items-center gap-2.5 py-1 cursor-pointer text-[15px]">
-        <input type="checkbox" className="h-4 w-4 accent-[#2E6F8E]" checked={!!state[i]} onChange={() => onToggle(i)} />
+        <input type="checkbox" className="h-4 w-4 accent-[#8B5A2B]" checked={!!state[i]} onChange={() => onToggle(i)} />
         <span className={clsx(state[i] && 'text-slate')}>{i}</span>
       </label></li>
     ))}

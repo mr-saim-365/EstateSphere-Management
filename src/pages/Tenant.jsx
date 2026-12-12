@@ -124,7 +124,7 @@ export function TenantNewRequest() {
             <Field label="Tell us more" id="tr-d" hint="Where is it, when did it start, is it getting worse?"><textarea id="tr-d" rows={4} className="field" value={v.description} onChange={(e) => setV({ ...v, description: e.target.value })} /></Field>
             <div><p className="label">Photos</p><PhotoPicker photos={v.photos} onChange={(photos) => setV({ ...v, photos })} label="Add photo" /></div>
             <label className={clsx('flex items-start gap-3 rounded-xl border p-3 cursor-pointer', v.emergency ? 'border-bad bg-bad/5' : 'border-line')}>
-              <input type="checkbox" className="mt-1 h-4 w-4 accent-[#9A3B3B]" checked={v.emergency} onChange={(e) => setV({ ...v, emergency: e.target.checked })} />
+              <input type="checkbox" className="mt-1 h-4 w-4 accent-[#A3392F]" checked={v.emergency} onChange={(e) => setV({ ...v, emergency: e.target.checked })} />
               <span><span className="font-semibold">This is an emergency</span><span className="block text-sm text-slate">Gas smell, flooding, sparks, no power, or a security risk. Staff are alerted straight away.</span></span>
             </label>
             <Field label="Best time for a visit" id="tr-pt"><StatusMenu id="tr-pt" variant="field" size="md" block label="Best time" value={v.preferredTime} onChange={(x) => setV({ ...v, preferredTime: x })} options={['Any time', 'Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Weekends'].map((x) => ({ value: x, label: x }))} /></Field>

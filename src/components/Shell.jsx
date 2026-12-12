@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, Building2, Users, UserRound, FileSignature, Wallet, Wrench, HardHat, ClipboardCheck, Receipt, MessageSquare, FolderOpen,
-  BarChart3, Settings, Bell, LogOut, Menu, X, Search, RotateCcw, Home, PlusCircle, ListChecks, LifeBuoy, FileText, BadgeCheck, Briefcase,
+  BarChart3, Settings, Bell, LogOut, Menu, X, Search, Home, PlusCircle, ListChecks, LifeBuoy, FileText, BadgeCheck, Briefcase,
 } from 'lucide-react'
 import clsx from 'clsx'
 import { Avatar, Logo } from './ui'
@@ -36,8 +36,8 @@ export function useMe() {
   const s = useManage()
   const se = s.session
   if (!se) return null
-  if (se.role === 'manager') return { name: s.settings.managerName, tone: '#2E6F8E', key: 'manager', sub: s.settings.companyName }
-  if (se.role === 'tenant') { const t = tenantById(s, se.id); return { name: t.name, tone: '#4F6D74', key: `tenant:${t.id}`, sub: `${unitById(s, t.unitId).label}, ${propertyById(s, unitById(s, t.unitId).propertyId).name}` } }
+  if (se.role === 'manager') return { name: s.settings.managerName, tone: '#8B5A2B', key: 'manager', sub: s.settings.companyName }
+  if (se.role === 'tenant') { const t = tenantById(s, se.id); return { name: t.name, tone: '#6B5444', key: `tenant:${t.id}`, sub: `${unitById(s, t.unitId).label}, ${propertyById(s, unitById(s, t.unitId).propertyId).name}` } }
   if (se.role === 'owner') { const o = ownerById(s, se.id); return { name: o.name, tone: o.tone, key: `owner:${o.id}`, sub: 'Owner' } }
   const v = vendorById(s, se.id); return { name: v.name, tone: '#85601F', key: `vendor:${v.id}`, sub: v.trades.join(', ') }
 }
@@ -54,7 +54,7 @@ export default function Shell({ role }) {
   const Nav = () => (
     <nav className="flex flex-col gap-0.5" aria-label="Manage">
       {NAV[role].map(([to, label, I, end]) => (
-        <NavLink key={to} to={to} end={end} className={({ isActive }) => clsx('flex items-center gap-3 rounded-lg px-3 h-10 text-[15px] font-medium transition-colors', isActive ? 'bg-white/14 text-white' : 'text-white/70 hover:text-white hover:bg-white/6')}>
+        <NavLink key={to} to={to} end={end} className={({ isActive }) => clsx('flex items-center gap-3 rounded-lg px-3 h-10 text-[15px] font-medium transition-colors', isActive ? 'bg-white/12 text-white shadow-[inset_3px_0_0_var(--color-brass)]' : 'text-white/70 hover:text-white hover:bg-white/6')}>
           <I className="h-[18px] w-[18px]" />{label}
           {to === '/messages' && unread > 0 && <span className="num ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-brass px-1.5 text-xs font-bold text-ink">{unread}</span>}
         </NavLink>
@@ -63,7 +63,6 @@ export default function Shell({ role }) {
   )
   return (
     <div className="min-h-screen bg-stone">
-      <ManageBanner />
       <div className="flex">
         <aside className="hidden lg:flex sticky top-0 h-screen w-64 shrink-0 flex-col bg-mng-dark px-3 py-5 overflow-y-auto">
           <Link to={role === 'manager' ? '/' : `/${role}`} className="px-3"><Logo light small /></Link>
@@ -94,18 +93,6 @@ export default function Shell({ role }) {
       )}
       {role !== 'manager' && role !== 'vendor' && <div className="lg:hidden h-16" />}
       <Toasts />
-    </div>
-  )
-}
-
-export function ManageBanner() {
-  const reset = useManage((s) => s.resetDemo)
-  return (
-    <div className="bg-[#123a4c] text-white/80 text-[13px]">
-      <div className="flex items-center justify-between gap-3 h-9 px-4 sm:px-6 lg:px-8">
-        <p className="truncate">EstateSphere Manage demonstration. People, units and money are sample data; no real payments are made.</p>
-        <button onClick={reset} className="shrink-0 underline underline-offset-2 hover:text-white">Reset demo</button>
-      </div>
     </div>
   )
 }
@@ -173,8 +160,6 @@ function TopBar({ role, onMenu }) {
           </button>
           {open === 'me' && (
             <div className="absolute right-0 mt-2 w-64 rounded-xl border border-line bg-white py-1.5 shadow-float">
-              <button onClick={() => { s.logout(); nav('/login') }} className="w-full flex items-center gap-2.5 px-4 py-2.5 hover:bg-mist text-left"><Users className="h-4 w-4" />Switch demo user</button>
-              <button onClick={() => { s.resetDemo(); setOpen(null) }} className="w-full flex items-center gap-2.5 px-4 py-2.5 hover:bg-mist text-left"><RotateCcw className="h-4 w-4" />Reset demo data</button>
               <button onClick={() => { s.logout(); nav('/login') }} className="w-full flex items-center gap-2.5 px-4 py-2.5 hover:bg-mist text-left"><LogOut className="h-4 w-4" />Sign out</button>
             </div>
           )}
